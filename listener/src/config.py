@@ -14,7 +14,8 @@ class Settings(BaseSettings):
     USE_MOCK_DB: bool = False
 
     class Config:
-        env_file = ".env"
+        env_file = "listener/.env" if "listener" not in __file__ else ".env"
+        env_file_encoding = 'utf-8'
 
 @lru_cache()
 def get_settings():
